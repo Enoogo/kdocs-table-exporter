@@ -34,6 +34,8 @@
   }
   button.secondary { background: #f0f0f0; color: #222; }
   button:disabled { opacity: .5; cursor: default; }
+  .hint { font-size: 11px; color: #888; line-height: 1.5; margin-top: 2px; }
+  .hint b { color: #1a7f37; font-weight: 600; }
   #log { margin-top: 8px; font-size: 12px; color: #555; white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow: auto; }
   #log.err { color: #c0392b; }
 </style>
@@ -56,11 +58,13 @@
     <div class="row">
       <span>格式</span>
       <select id="format">
-        <option value="tsv" selected>TSV（Excel 直接粘贴）</option>
+        <option value="xlsx" selected>Excel 工作簿（.xlsx，保留格式）</option>
+        <option value="tsv">TSV（Excel 直接粘贴）</option>
         <option value="csv">CSV</option>
         <option value="json">JSON</option>
       </select>
     </div>
+    <div class="hint" id="fmtHint"><b>Excel 模式</b>：保留单元格底色、字体颜色、字号、加粗、斜体、边框、对齐、合并单元格、行高列宽和数字格式；WPS 单元格内嵌图片（DISPIMG）也会一起嵌入。多选工作表会合并为一个工作簿。</div>
     <div class="row">
       <span>最大行</span><input type="number" id="maxRows" value="20000" min="1">
       <span>最大列</span><input type="number" id="maxCols" value="256" min="1">

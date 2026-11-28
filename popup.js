@@ -77,26 +77,38 @@ async function loadSheets() {
 }
 
 function buildFileName(sheetName, format) {
-  var ext = format === 'csv' ? 'csv' : format === 'json' ? 'json' : 'tsv';
+  var ext = format === 'csv' ? 'csv' : format === 'json' ? 'json' : format === 'xlsx' ? 'xlsx' : 'tsv';
   return sanitize(docTitle) + '_' + sanitize(sheetName) + '.' + ext;
+}
+
+function currentFormat() {
+  return document.getElementById('format').value;
 }
 
 async function doDownload() {
   var idxs = selectedIndexes();
-  var format = document.getElementById('format').value;
+  var format = currentFormat();
   if (!idxs.length) { log('请先勾选至少一个工作表', true); return; }
 
   var maxRows = document.getElementById('maxRows').value;
   var maxCols = document.getElementById('maxCols').value;
 
-  var names = idxs.map(function (i) {
-    var s = sheets.filter(function (x) { return x.index === i; })[0] || { name: 'Sheet' + i };
-    return buildFileName(s.name, format);
-  });
-  // 多表 JSON 会合并成一个文件
-  var fileNames = (format === 'json' && idxs.length > 1) ? [sanitize(docTitle) + '.json'] : names;
+  var fileNames;
+  if (format === 'xlsx') {
+    // Excel：所有勾选的工作表合并成一个工作簿
+    fileNames = [sanitize(docTitle) + '.xlsx'];
+  } else {
+    var names = idxs.map(function (i) {
+      var s = sheets.filter(function (x) { return x.index === i; })[0] || { name: 'Sheet' + i };
+      return buildFileName(s.name, format);
+    });
+    // 多表 JSON 会合并成一个文件
+    fileNames = (format === 'json' && idxs.length > 1) ? [sanitize(docTitle) + '.json'] : names;
+  }
 
-  log('正在提取数据…（大表格可能需要几秒）');
+  log(format === 'xlsx'
+    ? '正在提取数据并生成 Excel（保留格式）…大表格可能需要几十秒。'
+    : '正在提取数据…（大表格可能需要几秒）');
   document.getElementById('btnDownload').disabled = true;
   var res = await send({
     source: 'kdte-ext',
@@ -111,10 +123,11 @@ async function doDownload() {
 
   if (!res.ok) { log(res.error, true); return; }
   var files = res.files || [];
+  var extra = (format === 'xlsx' && res.imageCount) ? ('，含 ' + res.imageCount + ' 张内嵌图片') : '';
   log(
     '✅ 已下载 ' + files.length + ' 个文件：\n' +
     files.map(function (f) {
-      return '· ' + f.name + '（' + f.rowCount + ' 行 × ' + f.colCount + ' 列，' + Math.round(f.bytes / 1024) + ' KB）';
+      return '· ' + f.name + '（' + f.rowCount + ' 行 × ' + f.colCount + ' 列，' + Math.round(f.bytes / 1024) + ' KB' + extra + '）';
     }).join('\n')
   );
 }
@@ -253,6 +266,17 @@ document.addEventListener('DOMContentLoaded', function () {
   if (b2) b2.addEventListener('click', probeTrigger);
   var b3 = document.getElementById('btnProbeReset');
   if (b3) b3.addEventListener('click', probeReset);
+
+  var fmt = document.getElementById('format');
+  if (fmt) {
+    fmt.addEventListener('change', function () {
+      var hint = document.getElementById('fmtHint');
+      if (!hint) return;
+      hint.innerHTML = fmt.value === 'xlsx'
+        ? '<b>Excel 模式</b>：保留单元格底色、字体颜色、字号、加粗、斜体、边框、对齐、合并单元格、行高列宽和数字格式；WPS 单元格内嵌图片（DISPIMG）也会一起嵌入。多选工作表会合并为一个工作簿。'
+        : '复制到剪贴板 / TSV / CSV / JSON 只包含单元格文本，不含底色、字体格式和图片（Excel 模式才有格式）。';
+    });
+  }
 });
 
 document.addEventListener('DOMContentLoaded', async function () {
