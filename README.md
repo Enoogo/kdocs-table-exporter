@@ -1,17 +1,17 @@
-<p align="center">
-  <img src="assets/hero.png" alt="KDocs 表格导出器">
+<p align="center">  
+  <img src="Pictures/hero.png" alt="KDocs 表格导出器">  
 </p>
 
-<p align="center">
-  <a href="#更新日志"><img src="https://img.shields.io/badge/version-v1.4.0-1a7f37?style=flat-square" alt="version"></a>
-  <a href="manifest.json"><img src="https://img.shields.io/badge/manifest-v3-1a7f37?style=flat-square" alt="manifest v3"></a>
-  <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-111%2B-1a7f37?style=flat-square" alt="platform">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square" alt="license"></a>
-  <img src="https://img.shields.io/badge/data-never%20leaves%20browser-0f172a?style=flat-square" alt="privacy">
+<p align="center">  
+  <a href="#更新日志"><img src="https://img.shields.io/badge/version-v1.4.0-1a7f37?style=flat-square" alt="version"></a>  
+  <a href="manifest.json"><img src="https://img.shields.io/badge/manifest-v3-1a7f37?style=flat-square" alt="manifest v3"></a>  
+  <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-111%2B-1a7f37?style=flat-square" alt="platform">  
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square" alt="license"></a>  
+  <img src="https://img.shields.io/badge/data-never%20leaves%20browser-0f172a?style=flat-square" alt="privacy">  
 </p>
 
-<p align="center">
-  把 canvas 渲染、禁止复制的在线表格，一键变成<b>保留格式的 Excel</b>。
+<p align="center">  
+  把 canvas 渲染、禁止复制的在线表格，一键变成<b>保留格式的 Excel</b>。  
 </p>
 
 ---
@@ -24,14 +24,14 @@
 
 ## 它治什么病
 
-| 你遇到的情况 | 常规办法 | 这里 |
-| --- | --- | --- |
-| 表格用 canvas 画出来，框选复制全是乱的 | SuperCopy、Simple Allow Copy 一类插件 | 不依赖选区，直接读页面的 JS 数据模型 |
-| 文档被设为**只读 / 禁止复制** | 基本无解 | 只锁了 UI，数据仍在模型里，照样导出 |
-| 几百行 × 几十列，想整表拿走 | 手动分屏复制、一列列粘 | 一次导出整表，自动裁掉尾部空行空列 |
-| 粘进 Excel 后颜色、合并、边框全丢 | 再手动排一遍版 | Excel 模式复刻字体、底色、边框、合并、行高列宽 |
-| 报名表里贴的截图要一起带走 | 一张张另存再插回去 | WPS 单元格内嵌图片（DISPIMG）转 PNG 一起嵌进 xlsx |
-| 想喂给脚本处理 | 复制出来再清洗 | CSV / TSV / JSON 直出 |
+| 你遇到的情况                  | 常规办法                             | 这里                                  |
+| ----------------------- | -------------------------------- | ----------------------------------- |
+| 表格用 canvas 画出来，框选复制全是乱的 | SuperCopy、Simple Allow Copy 一类插件 | 不依赖选区，直接读页面的 JS 数据模型                |
+| 文档被设为**只读 / 禁止复制**      | 基本无解                             | 只锁了 UI，数据仍在模型里，照样导出                 |
+| 几百行 × 几十列，想整表拿走         | 手动分屏复制、一列列粘                      | 一次导出整表，自动裁掉尾部空行空列                   |
+| 粘进 Excel 后颜色、合并、边框全丢    | 再手动排一遍版                          | Excel 模式复刻字体、底色、边框、合并、行高列宽          |
+| 报名表里贴的截图要一起带走           | 一张张另存再插回去                        | WPS 单元格内嵌图片（DISPIMG）转 PNG 一起嵌进 xlsx |
+| 想喂给脚本处理                 | 复制出来再清洗                          | CSV / TSV / JSON 直出                 |
 
 ## 能力一览
 
@@ -43,21 +43,21 @@
 
 ## 导出效果
 
-<p align="center">
-  <img src="assets/style-fidelity.png" alt="导出前后对照：网页表格 → 保留格式的 xlsx">
+<p align="center">  
+  <img src="Pictures/style-fidelity.png" alt="导出前后对照：网页表格 → 保留格式的 xlsx">  
 </p>
 
 数字写成**真正的数值单元格**并套用原数字格式（百分比、两位小数、日期），所以导出后还能在 Excel 里继续算；日期、货币等按表格里看到的样子落地。
 
 ## 支持范围
 
-| 平台 | URL 形态 | 状态 |
-| --- | --- | --- |
-| 金山文档 / WPS 365 | `365.kdocs.cn/l/xxxxx` | 完整支持（含内嵌图片） |
-| 腾讯文档在线表格 | `docs.qq.com/sheet/xxxxx` | 支持（需 Chrome / Edge 111+，图片暂不导出） |
-| 腾讯文档智能表格 | `docs.qq.com/smartsheet/...` | 暂不支持 |
-| 文字 / 演示 / 幻灯片 | — | 不支持，只做「表格」 |
-| 只读 SVG 预览页 | 部分金山分享链接 | 不支持：页面里没有数据模型，取不到值 |
+| 平台             | URL 形态                       | 状态                              |
+| -------------- | ---------------------------- | ------------------------------- |
+| 金山文档 / WPS 365 | `365.kdocs.cn/l/xxxxx`       | 完整支持（含内嵌图片）                     |
+| 腾讯文档在线表格       | `docs.qq.com/sheet/xxxxx`    | 支持（需 Chrome / Edge 111+，图片暂不导出） |
+| 腾讯文档智能表格       | `docs.qq.com/smartsheet/...` | 暂不支持                            |
+| 文字 / 演示 / 幻灯片  | —                            | 不支持，只做「表格」                      |
+| 只读 SVG 预览页     | 部分金山分享链接                     | 不支持：页面里没有数据模型，取不到值              |
 
 ## 安装
 
@@ -71,8 +71,8 @@
 
 ## 使用
 
-<p align="center">
-  <img src="assets/popup.png" alt="扩展弹窗：选择工作表、格式、导出">
+<p align="center">  
+  <img src="Pictures/popup.png" alt="扩展弹窗：选择工作表、格式、导出">  
 </p>
 
 1. 打开一个在线表格文档。
@@ -80,33 +80,33 @@
 3. 勾选要导出的表，选格式（默认 Excel）。
 4. 点**导出并下载所选工作表**，或**复制第一个所选表（TSV）到剪贴板**。
 
-| 参数 | 默认 | 说明 |
-| --- | --- | --- |
+| 参数  | 默认      | 说明                                            |
+| --- | ------- | --------------------------------------------- |
 | 最大行 | `20000` | 扫描上限。表特别大时可调大，但提取和生成都在页面内存里完成，几十万格以上建议调小后分批导出 |
-| 最大列 | `256` | 同上 |
-| 格式 | Excel | 见下一节 |
+| 最大列 | `256`   | 同上                                            |
+| 格式  | Excel   | 见下一节                                          |
 
 弹窗里显示的 `≈行×列` 只是估算（WPS 按 64 行 × 32 列的块存储，腾讯文档用 `usedRange`），实际导出会自动裁掉尾部空行空列。
 
 ## 四种格式怎么选
 
-<p align="center">
-  <img src="assets/formats.png" alt="四种导出格式对比">
+<p align="center">  
+  <img src="Pictures/formats.png" alt="四种导出格式对比">  
 </p>
 
-| 格式 | 保留格式 | 多选工作表时 | 适合 |
-| --- | --- | --- | --- |
-| `.xlsx` | 是 | 合并成**一个**工作簿 | 存档、给同事、要继续排版计算 |
-| `.tsv` | 否 | 分别下载多个文件 | 直接粘进 Excel、体积最小 |
-| `.csv` | 否 | 分别下载多个文件 | 通用交换，带 UTF-8 BOM，Excel 打开不乱码 |
-| `.json` | 否 | 合并成**一个**文件 | 形如 `{ 表名: [[行], [行]] }`，喂程序 |
+| 格式      | 保留格式 | 多选工作表时       | 适合                           |
+| ------- | ---- | ------------ | ---------------------------- |
+| `.xlsx` | 是    | 合并成**一个**工作簿 | 存档、给同事、要继续排版计算               |
+| `.tsv`  | 否    | 分别下载多个文件     | 直接粘进 Excel、体积最小              |
+| `.csv`  | 否    | 分别下载多个文件     | 通用交换，带 UTF-8 BOM，Excel 打开不乱码 |
+| `.json` | 否    | 合并成**一个**文件  | 形如 `{ 表名: [[行], [行]] }`，喂程序  |
 
 > 复制到剪贴板、TSV、CSV、JSON 天生只承载文本；要底色和字体，请用 Excel 模式。
 
 ## 工作原理
 
-<p align="center">
-  <img src="assets/architecture.png" alt="三层结构：弹窗 / 隔离世界 / 页面世界">
+<p align="center">  
+  <img src="Pictures/architecture.png" alt="三层结构：弹窗 / 隔离世界 / 页面世界">  
 </p>
 
 在线表格虽然拿 canvas 画格子，但数据一直活在页面的 JS 数据模型里。内容脚本的隔离世界看不到这些全局对象，所以 `inject.js` 会被注入到**页面世界**读取模型，再通过 `postMessage` 桥把结果交给 `content.js` 落盘。
@@ -149,25 +149,25 @@ SpreadsheetApp.workbook.worksheetManager.getSheetList()
 
 导出时如果看到字段是 `●●●●●` 或 `****`，想知道打码发生在**服务端**还是**浏览器端**，可以用内置探针（只统计次数和打码预览，不保存任何号码原文）。
 
-| 平台 | 手段 | 判断依据 |
-| --- | --- | --- |
+| 平台             | 手段                                                                        | 判断依据                                           |
+| -------------- | ------------------------------------------------------------------------- | ---------------------------------------------- |
 | 金山文档 / WPS 365 | `probe.js` 在 `document_start` 挂钩 `WebSocket` / `fetch` / `XMLHttpRequest` | 下发数据只有圆点、没有号码形态 → 服务端脱敏；下发数据里能搜到号码形态 → 真值到过浏览器 |
-| 腾讯文档 | 直接检查表格模型（数据是 zlib + protobuf，网络层看不到明文） | 显示值打码但底层值未打码 → 显示层打码；两者都打码 → 数据下发阶段已打码 |
+| 腾讯文档           | 直接检查表格模型（数据是 zlib + protobuf，网络层看不到明文）                                    | 显示值打码但底层值未打码 → 显示层打码；两者都打码 → 数据下发阶段已打码         |
 
 探针结论只说明**打码位置**，不会、也无法还原被打码的原值。
 
 ## 已知限制
 
-| 情况 | 说明 |
-| --- | --- |
-| 公式 | 导出的是计算结果（显示值），不是公式本身 |
-| 单元格内富文本 | 整格取一个格式；同一格内多段不同颜色的富文本会合并成一段 |
-| 图片 | 金山 / WPS 的单元格内嵌图片会嵌入 Excel；浮动在表格上的形状和图片不导出；腾讯文档的图片暂不导出 |
-| 隐藏工作表 | 会正常导出（数据仍在模型里） |
-| 表格未加载完 | 提示「未找到表格数据模型」时，等几秒或刷新页面重试 |
-| 只读分享预览页 | 部分分享链接只渲染 SVG 预览，页面里没有数据模型，读不到 |
-| 老版本浏览器 | 腾讯文档依赖 `world: "MAIN"`，需要 Chrome / Edge 111+；更老版本会尝试脚本标签兜底，可能被页面 CSP 拦截 |
-| 超大表 | 生成过程在页面内存中完成，请调小「最大行 / 最大列」后分批导出 |
+| 情况      | 说明                                                                      |
+| ------- | ----------------------------------------------------------------------- |
+| 公式      | 导出的是计算结果（显示值），不是公式本身                                                    |
+| 单元格内富文本 | 整格取一个格式；同一格内多段不同颜色的富文本会合并成一段                                            |
+| 图片      | 金山 / WPS 的单元格内嵌图片会嵌入 Excel；浮动在表格上的形状和图片不导出；腾讯文档的图片暂不导出                  |
+| 隐藏工作表   | 会正常导出（数据仍在模型里）                                                          |
+| 表格未加载完  | 提示「未找到表格数据模型」时，等几秒或刷新页面重试                                               |
+| 只读分享预览页 | 部分分享链接只渲染 SVG 预览，页面里没有数据模型，读不到                                          |
+| 老版本浏览器  | 腾讯文档依赖 `world: "MAIN"`，需要 Chrome / Edge 111+；更老版本会尝试脚本标签兜底，可能被页面 CSP 拦截 |
+| 超大表     | 生成过程在页面内存中完成，请调小「最大行 / 最大列」后分批导出                                        |
 
 ## 常见问题
 
@@ -202,12 +202,12 @@ SpreadsheetApp.workbook.worksheetManager.getSheetList()
 
 ## 隐私与权限
 
-| 项目 | 内容 |
-| --- | --- |
-| 权限 | `clipboardWrite`（复制到剪贴板）、`activeTab` |
+| 项目   | 内容                                      |
+| ---- | --------------------------------------- |
+| 权限   | `clipboardWrite`（复制到剪贴板）、`activeTab`    |
 | 站点访问 | `*.kdocs.cn`、`*.wps.cn`、`*.docs.qq.com` |
-| 数据 | 完全本地处理，不收集、不上传，不请求任何第三方服务 |
-| 文档 | 只读，不写入、不修改 |
+| 数据   | 完全本地处理，不收集、不上传，不请求任何第三方服务               |
+| 文档   | 只读，不写入、不修改                              |
 
 > 请只导出你有权访问和保存的数据，并遵守对应平台的服务条款与相关法律法规。作者不对使用本工具造成的任何后果负责。
 
