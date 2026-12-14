@@ -1,9 +1,12 @@
 {
   "manifest_version": 3,
   "name": "KDocs 表格导出器 (KDocs Table Exporter)",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "强制导出金山文档 / WPS 365 / 腾讯文档在线表格（canvas 渲染、禁止复制也能导出）为 Excel（保留底色/字体/边框等格式）、TSV / CSV / JSON，或复制到剪贴板。附带脱敏层级诊断探针。",
-  "permissions": ["clipboardWrite", "activeTab"],
+  "permissions": [
+    "clipboardWrite",
+    "activeTab"
+  ],
   "host_permissions": [
     "*://*.kdocs.cn/*",
     "*://*.wps.cn/*",
@@ -11,20 +14,33 @@
   ],
   "content_scripts": [
     {
-      "matches": ["*://*.kdocs.cn/*", "*://*.wps.cn/*"],
-      "js": ["content.js"],
+      "matches": [
+        "*://*.kdocs.cn/*",
+        "*://*.wps.cn/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     },
     {
-      "matches": ["*://*.docs.qq.com/*"],
-      "js": ["content.js"],
+      "matches": [
+        "*://*.docs.qq.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     },
     {
-      "matches": ["*://*.docs.qq.com/*"],
-      "js": ["inject.js"],
+      "matches": [
+        "*://*.docs.qq.com/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
       "run_at": "document_start",
       "all_frames": true,
       "world": "MAIN"
@@ -32,12 +48,35 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["inject.js", "probe.js"],
-      "matches": ["*://*.kdocs.cn/*", "*://*.wps.cn/*", "*://*.docs.qq.com/*"]
+      "resources": [
+        "inject.js",
+        "probe.js"
+      ],
+      "matches": [
+        "*://*.kdocs.cn/*",
+        "*://*.wps.cn/*",
+        "*://*.docs.qq.com/*"
+      ]
     }
   ],
   "action": {
     "default_title": "KDocs 表格导出器",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "24": "icons/24.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "64": "icons/64.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "24": "icons/24.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "64": "icons/64.png",
+    "128": "icons/128.png"
   }
 }
