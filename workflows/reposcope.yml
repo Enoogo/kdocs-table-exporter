@@ -1,0 +1,17 @@
+name: RepoScope
+
+on:
+  schedule:
+    - cron: "23 4 * * *"  # 每天 UTC 04:23 自动运行
+  workflow_dispatch:        # 支持手动在 Actions 页面触发
+
+permissions:
+  contents: write           # 允许 Action 提交文件到仓库
+
+jobs:
+  visuals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: liuchong/reposcope@v0.0.1
+        with:
+          branch: reposcope # 输出文件将提交到这个独立分支
