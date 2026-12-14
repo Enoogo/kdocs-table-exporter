@@ -1,94 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
 <meta charset="utf-8">
 <title>KDocs 表格导出器</title>
-<style>
-  body {
-    width: 320px;
-    margin: 0;
-    padding: 12px 14px 14px;
-    font: 13px/1.6 -apple-system, "Microsoft YaHei", sans-serif;
-    color: #222;
-    background: #fff;
-  }
-  h1 { font-size: 14px; margin: 0 0 2px; }
-  .muted { color: #888; font-size: 12px; }
-  .box {
-    border: 1px solid #e2e2e2;
-    border-radius: 8px;
-    padding: 8px 10px;
-    margin: 8px 0;
-  }
-  #sheetList { max-height: 140px; overflow: auto; }
-  .sheet-item { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
-  .sheet-item label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
-  select, input[type=number] {
-    border: 1px solid #ccc; border-radius: 5px; padding: 3px 6px; font-size: 12px;
-  }
-  input[type=number] { width: 62px; }
-  button {
-    border: 0; border-radius: 6px; padding: 7px 10px; font-size: 13px; cursor: pointer;
-    background: #1a7f37; color: #fff; width: 100%; margin-top: 6px;
-  }
-  button.secondary { background: #f0f0f0; color: #222; }
-  button:disabled { opacity: .5; cursor: default; }
-  .hint { font-size: 11px; color: #888; line-height: 1.5; margin-top: 2px; }
-  .hint b { color: #1a7f37; font-weight: 600; }
-  #log { margin-top: 8px; font-size: 12px; color: #555; white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow: auto; }
-  #log.err { color: #c0392b; }
-</style>
-</head>
+<link rel="stylesheet" href="popup.css">
 <body>
-  <h1>📊 KDocs 表格导出器</h1>
-  <div class="muted" id="docInfo">正在连接页面…</div>
-  <div class="muted">支持金山文档 / WPS 365 / 腾讯文档在线表格</div>
-
-  <div class="box">
-    <div class="row"><strong>选择工作表</strong>
-      <span style="flex:1"></span>
-      <a href="#" id="selAll" class="muted">全选</a>
-      <a href="#" id="selNone" class="muted">清空</a>
-    </div>
-    <div id="sheetList"><span class="muted">加载中…</span></div>
+<header><i aria-hidden="true" style="mask-image:url(symbols/table_chart.svg)"></i><h1>KDocs 表格导出器</h1><button class="icon help" aria-label="支持平台说明" aria-controls="about" aria-expanded="false"><i aria-hidden="true" style="mask-image:url(symbols/help.svg)"></i></button></header>
+<p hidden id="about">支持金山文档、WPS 365 和腾讯文档的在线表格。</p>
+<div id="docInfo">正在连接页面…</div>
+<section>
+  <div class="row"><strong>工作表</strong>
+    <button id="selAll">全选</button><button id="selNone">清空</button>
+    <button class="icon" id="btnRefresh" aria-label="重新扫描工作表" title="重新扫描工作表"><i aria-hidden="true" style="mask-image:url(symbols/refresh.svg)"></i></button>
   </div>
-
-  <div class="box">
-    <div class="row">
-      <span>格式</span>
-      <select id="format">
-        <option value="xlsx" selected>Excel 工作簿（.xlsx，保留格式）</option>
-        <option value="tsv">TSV（Excel 直接粘贴）</option>
-        <option value="csv">CSV</option>
-        <option value="json">JSON</option>
-      </select>
-    </div>
-    <div class="hint" id="fmtHint"><b>Excel 模式</b>：保留单元格底色、字体颜色、字号、加粗、斜体、边框、对齐、合并单元格、行高列宽和数字格式；WPS 单元格内嵌图片（DISPIMG）也会一起嵌入。多选工作表会合并为一个工作簿。</div>
-    <div class="row">
-      <span>最大行</span><input type="number" id="maxRows" value="20000" min="1">
-      <span>最大列</span><input type="number" id="maxCols" value="256" min="1">
-    </div>
+  <div id="sheetList">加载中…</div>
+</section>
+<section>
+  <div class="row"><label for="format">格式</label><button class="icon help" aria-label="导出格式说明" aria-controls="fmtHint" aria-expanded="false"><i aria-hidden="true" style="mask-image:url(symbols/help.svg)"></i></button>
+    <select id="format"><option value="xlsx">Excel (.xlsx)</option><option value="tsv">TSV</option><option value="csv">CSV</option><option value="json">JSON</option></select>
   </div>
-
-  <button id="btnDownload">⬇️ 导出并下载所选工作表</button>
-  <button id="btnCopy" class="secondary">📋 复制第一个所选表（TSV）到剪贴板</button>
-  <button id="btnRefresh" class="secondary">🔄 重新扫描工作表</button>
-
-  <div class="box">
-    <div class="row"><strong>🕵️ 脱敏探针诊断</strong>
-      <span style="flex:1"></span>
-      <span class="muted">金山/WPS：网络探针；腾讯文档：表格模型</span>
-    </div>
-    <div class="row">
-      <button class="secondary" id="btnProbeStatus" style="width:auto">📥 读取探针统计</button>
-      <button class="secondary" id="btnProbeTrigger" style="width:auto">🔄 触发数据加载</button>
-      <button class="secondary" id="btnProbeReset" style="width:auto">🧹 清零</button>
-    </div>
-    <div id="probeOut" class="muted" style="white-space:pre-wrap;max-height:160px;overflow:auto"></div>
+  <p hidden id="fmtHint"><b>Excel 模式</b>：保留单元格底色、字体颜色、字号、加粗、斜体、边框、对齐、合并单元格、行高列宽和数字格式；WPS 单元格内嵌图片（DISPIMG）也会一起嵌入。多选工作表会合并为一个工作簿。</p>
+  <div class="row limits">
+    <label for="maxRows">最大行</label><input type="number" id="maxRows" value="20000" min="1">
+    <label for="maxCols">最大列</label><input type="number" id="maxCols" value="256" min="1">
   </div>
-
-  <div id="log"></div>
-  <script src="popup.js"></script>
-</body>
-</html>
+</section>
+<div class="row actions">
+  <button id="btnDownload"><i aria-hidden="true" style="mask-image:url(symbols/download.svg)"></i>导出下载</button>
+  <button id="btnCopy"><i aria-hidden="true" style="mask-image:url(symbols/content_copy.svg)"></i>复制首表</button><button class="icon help" aria-label="复制说明" aria-controls="copyHint" aria-expanded="false"><i aria-hidden="true" style="mask-image:url(symbols/help.svg)"></i></button>
+</div>
+<p hidden id="copyHint">仅复制勾选的第一张表，以 TSV 纯文本写入剪贴板，可直接粘贴到 Excel。</p>
+<div id="log" role="status"></div>
+<section>
+  <div class="row"><strong>脱敏诊断</strong><button class="icon help" aria-label="脱敏诊断说明" aria-controls="probeHint" aria-expanded="false"><i aria-hidden="true" style="mask-image:url(symbols/help.svg)"></i></button></div>
+  <p hidden id="probeHint">金山文档和 WPS 使用网络探针，腾讯文档读取表格模型。若暂无统计，可触发数据加载，等待几秒后重新读取。</p>
+  <div class="row tools"><button id="btnProbeStatus">读取统计</button><button id="btnProbeTrigger">触发加载</button><button id="btnProbeReset">清零</button></div>
+  <div id="probeOut" role="status"></div>
+</section>
+<script src="popup.js"></script>
+</body></html>

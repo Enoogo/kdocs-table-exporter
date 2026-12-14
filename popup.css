@@ -1,0 +1,52 @@
+body {
+  --primary:#006a60; --on-primary:white; --tonal:#9ef2e4; --ink:#00201c;
+  --card:#e9efec; --muted:#3f4946; --outline:#6f7976;
+  width:352px; margin:0; padding:12px 16px 16px;
+  background:#f4fbf8; color:#161d1b; font:14px/1.5 Roboto,"Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  body {
+    color-scheme:dark; background:#0e1513; color:#dde4e1;
+    --primary:#80d5c8; --on-primary:#003731; --tonal:#005048; --ink:#9ef2e4;
+    --card:#1b2220; --muted:#bec9c5; --outline:#899390;
+  }
+}
+header,.row,.sheet-item,button { display:flex; align-items:center; gap:8px }
+header { color:var(--primary) }
+h1,strong,.actions button:not(.icon),.tools button { flex:1 }
+h1 { font-size:20px; font-weight:500; margin:0 }
+i { width:20px; height:20px; background:currentColor; mask:center/contain no-repeat }
+header>i { width:26px; height:26px }
+section { padding:6px 14px 12px; background:var(--card); border-radius:20px; margin-top:10px }
+.row { min-height:40px }
+button {
+  justify-content:center; background:transparent; color:var(--primary); font:inherit;
+  font-weight:500; border:none; border-radius:99px; height:40px; padding:0 9px; cursor:pointer;
+}
+.icon { width:36px; height:36px; padding:0 }
+button:hover,button[aria-expanded=true] { background:color-mix(in srgb,currentColor 9%,transparent) }
+button:active { opacity:.76 }
+button:disabled { opacity:.38; cursor:default }
+:focus-visible { outline:2px solid var(--primary); outline-offset:1px }
+.actions,.limits { margin-top:10px }
+#btnCopy { background:var(--tonal); color:var(--ink) }
+#btnDownload { background:var(--primary); color:var(--on-primary) }
+.actions button:hover { filter:brightness(.94) }
+select,input[type=number] {
+  border:1px solid var(--outline); border-radius:6px; background:transparent;
+  color:inherit; font:inherit; padding:7px 10px; min-width:0; flex:1;
+}
+option { background:var(--card) }
+#sheetList { max-height:102px; overflow:auto }
+.sheet-item { min-height:34px }
+.sheet-item label,#docInfo { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.sheet-item label { flex:1; cursor:pointer }
+input[type=checkbox] { accent-color:var(--primary); width:18px; height:18px; cursor:pointer }
+.tools { gap:0; border:1px solid var(--outline); border-radius:24px }
+.tools button { font-size:13px; padding:0; white-space:nowrap }
+.tools button+button { border-left:1px solid var(--outline); border-radius:0 }
+.tools button:last-child { border-radius:0 24px 24px 0 }
+.muted,#docInfo,p,[role=status] { color:var(--muted); font-size:12px }
+p,[role=status]:not(:empty) { margin:6px 0; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere }
+[role=status] { max-height:120px; overflow:auto }
+#log.err { color:light-dark(#ba1a1a,#ffb4ab) }
