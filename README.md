@@ -94,13 +94,10 @@ Excel 会尽量保留底色、字体颜色、字号、粗体、斜体、边框�
 
 项目许可见 [LICENSE](LICENSE)。图标使用 Google [Material Symbols](https://fonts.google.com/icons) Outlined，由 `@material-symbols/svg-400` 0.51.0 提供。扩展图标基于 `table_chart` 添加青绿色圆角背景并导出为多尺寸 PNG。图标许可见 [Apache 2.0](symbols/LICENSE)。
 
-
 ## ⭐ Star History
 
-<a href="https://www.star-history.com/?repos=Enoogo%2Fkdocs-table-exporter&type=date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Enoogo/kdocs-table-exporter&type=date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Enoogo/kdocs-table-exporter&type=date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Enoogo/kdocs-table-exporter&type=date" />
-  </picture>
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Enoogo/kdocs-table-exporter/reposcope/assets/reposcope/star-history-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Enoogo/kdocs-table-exporter/reposcope/assets/reposcope/star-history.svg" />
+  <img alt="Star History Chart" src="https://raw.githubusercontent.com/Enoogo/kdocs-table-exporter/reposcope/assets/reposcope/star-history.svg" />
+</picture>
